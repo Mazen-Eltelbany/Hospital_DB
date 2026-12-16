@@ -1,4 +1,4 @@
-grant create session to user2
+grant create session to user2;
 
 create table doctors (
    doctorid       number(10) generated always as identity primary key,
@@ -32,7 +32,7 @@ create table appointment_log (
    actiontype    varchar2(10) not null check ( actiontype in ( 'INSERT',
                                                             'UPDATE' ) ),
    actiontime    timestamp default systimestamp not null
-)
+);
 
 
 insert into doctors (
@@ -185,7 +185,7 @@ end;
 
 
 create function fn_top_doctor return varchar2 as
-   docname varchar2;
+   docname varchar2(100);
 begin
    select name
      into docname
@@ -194,7 +194,7 @@ begin
         from doctors d
         join appointments a
       on a.doctorid = d.doctorid
-       where a.status != 'STATUS'
+       where a.status != 'CANCELLED'
        group by d.doctorid,
                 d.name
        order by count(a.appointmentid) desc,
@@ -435,6 +435,7 @@ select logid,
        actiontime
   from appointment_log
  order by logid;
+
 
 update appointments
    set

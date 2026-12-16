@@ -53,9 +53,10 @@ select grantee,
 
 select sid,
        serial#,
-       status
+       username,
+       status,
+       blocking_session,
+       event
   from v$session
- where username in ( 'USER1',
-                     'USER2' )
- order by sid;
+ where blocking_session is not null;
 CONN USER1/USER1_1234@localhost:1521/FREEPDB1

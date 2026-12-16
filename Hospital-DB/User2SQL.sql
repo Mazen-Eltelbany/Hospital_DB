@@ -88,7 +88,7 @@ update user1.appointments
    set
    status = 'COMPLETED'
  where appointmentid = 1;
-
+commit;
 update user1.doctors
    set
    consulationfee = consulationfee + 25
